@@ -1,0 +1,15 @@
+import lime
+import lime.lime_tabular
+from train_model import train_model
+
+model, X_test = train_model()
+
+explainer = lime.lime_tabular.LimeTabularExplainer(
+    X_test,
+    mode="classification"
+)
+
+for i in [0, 1, 2, 3, 4]:
+    exp = explainer.explain_instance(X_test[i], model.predict_proba)
+    print("\n\nCase", i)
+    print(exp.as_list())

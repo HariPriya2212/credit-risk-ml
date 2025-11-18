@@ -1,0 +1,8 @@
+import shap
+from train_model import train_model
+
+model, X_test = train_model()
+explainer = shap.TreeExplainer(model)
+shap_values = explainer(X_test)
+
+shap.summary_plot(shap_values, X_test)

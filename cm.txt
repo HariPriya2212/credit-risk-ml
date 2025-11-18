@@ -1,0 +1,9 @@
+credit-risk-ml/
+│── data/
+│   └── sample_credit_data.csv
+│── src/
+│   ├── preprocess.py
+│   ├── train_model.py
+│   ├── shap_analysis.py
+│   ├── lime_analysis.py
+│── README.md
